@@ -1,0 +1,42 @@
+﻿@@model List<AzureTableMvcDemo.Models.ProductEntity>
+
+    @{
+        ViewData["Title"] = "Products";
+    }
+
+    <h2>Products in Azure Table</h2>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div>
+            <label>Name</label>
+            <input name="name" required />
+        </div>
+        <div>
+            <label>Quantity</label>
+            <input name="quantity" type="number" value="1" min="0" required />
+        </div>
+        <div>
+            <label>Price</label>
+            <input name="price" type="number" step="0.01" value="0.00" required />
+        </div>
+        <button type="submit">Add product</button>
+    </form>
+
+    <hr />
+
+    <table>
+        <thead>
+            <tr><th>Name</th><th>Quantity</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Name</td>
+                    <td>@p.Quantity</td>
+                    <td>@p.Price</td>
+                </tr>
+            }
+        </tbody>
+    </table>
